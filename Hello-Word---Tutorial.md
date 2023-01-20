@@ -109,4 +109,40 @@ python -m http.server 3333
 
 8. You should see the ZigMachine boot screen!
 
-![image](https://user-images.githubusercontent.com/604708/211934422-c38a40db-cdcb-48a3-9c7b-016d1e4fbe04.png) ![image](https://user-images.githubusercontent.com/604708/211934911-e95d1c98-2d77-4c42-99a6-9e7a7b51ed3e.png)
+![image](https://user-images.githubusercontent.com/604708/211934422-c38a40db-cdcb-48a3-9c7b-016d1e4fbe04.png)
+
+### Some simple principles:
+
+- the ZigMachine has 4 logical framebuffers of 320x200 pixels in palette mode (each framebuffer byte is a reference to an index in the framebuffer palette of 256 colors)
+
+So to enable and use one of the 4 framebuffers:
+
+```zig
+var fb: *LogicalFB = &zigos.lfbs[0]; // 0 is the first framebuffer
+fb.is_enabled = true;
+````
+
+To set a particular palette entry you can do for example:
+
+```zig
+fb.setPaletteEntry(4, Color{ .r = 0xF0, .g = 0xF0, .b = 0xF0, .a = 255 });
+```
+
+- The ZigMachine bootloader loads a `Demo` screen:
+    1. Call your `init(self: *Demo, zigos: *ZigOS)` function first
+    2. Then each frame (1/60s) call your `update(self: *Demo, zigos: *ZigOS, time_elapsed: f32)` then `render(self: *Demo, zigos: *ZigOS, time_elapsed: f32)` functions forever
+
+In each function your have a pointer to ZigOS and to your `Demo` variables (defined as `struct` attributes).
+
+Feel free to look at the examples and hopefully it will make sense!
+Zig is a low level language but contrary to C, it is not permissive at all (looking a little like ADA) so you will have to code cleanly :)
+A little tough as the beginning but after a while that's pretty nice and safe!
+
+I hope you'll enjoy it!
+
+
+
+
+
+
+
