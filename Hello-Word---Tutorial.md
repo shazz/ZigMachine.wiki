@@ -116,7 +116,7 @@ pub const Boot = struct {
 };
 ```
 
-4. Then edit `src/bootloader.zig` and change the line 10 to 
+4. Then edit `src/floppy.zig`, comment all lines and add this one:
 
 ```zig
 const Demo = @import("scenes/hello.zig").Demo;
